@@ -13,7 +13,8 @@
   <a href="https://www.linkedin.com/in/aakash-munawar-760019268">LinkedIn</a> &nbsp;·&nbsp;
   <a href="mailto:aakashmunawar.dev@gmail.com">Email</a> &nbsp;·&nbsp;
   <a href="#projects">Projects</a> &nbsp;·&nbsp;
-  <a href="https://trialwright.tech">Pre-Flight live demo</a>
+  <a href="https://trialwright.tech">Pre-Flight live demo</a> &nbsp;·&nbsp;
+  <a href="https://cellscry.aakashmunawar.com">CellScry-AI live app</a>
 </p>
 
 ## 🏆 HackRU 2026 — Best Regeneron Entry Winner
@@ -30,6 +31,22 @@ Changing a protocol after a trial starts is expensive, and [many of those amendm
 **[Live demo → trialwright.tech](https://trialwright.tech)** &nbsp;·&nbsp; **[Source code (TrialWright repo)](https://github.com/Yash-Lalwani/TrialWright)**
 
 <img src="assets/projects/protocol-pre-flight.svg" width="100%" alt="How Protocol Pre-Flight works: 1 parse the protocol PDF into a structured Protocol Graph, 2 rule checks against ICH M11 and SPIRIT 2025, 3 AI review by four reviewer roles with quotes verified on the cited page, 4 human review of each finding, 5 report with score and PDF, DOCX and USDM JSON exports.">
+
+## 🔬 CellScry-AI — White Blood Cell Analysis with Explainable AI
+
+**CellScry-AI** is an independent AI research project I built for Rutgers **Computer & Society**. It is a live web app: upload a single-cell image or a whole blood-smear photo, and it automatically finds each white blood cell, classifies it as one of five types (neutrophil, lymphocyte, monocyte, eosinophil, basophil), shows a Grad-CAM heatmap of what the model looked at, and flags images unlike its training data instead of guessing. A person confirms, corrects or rejects each result.
+
+The research question is how far a small neural network can help with a skilled, repetitive task, and where it should not be trusted.
+
+- **Result:** **94.3%** classification accuracy on **2,358** held-out images from slides never seen in training (same imaging conditions as the training data). Under different imaging conditions (another microscope and camera) accuracy fell to **59.6%**, a clear domain-shift limit, so the app marks unfamiliar images as *Needs review* or *Unsupported*.
+- **What I built:** a ResNet18 classifier and a Faster R-CNN (MobileNetV3) detector fine-tuned in PyTorch; Grad-CAM explanations; a Mahalanobis-distance uncertainty check; a human-review workflow; and a FastAPI + Next.js app on Vercel with private server-side inference, bot protection, rate limiting and no stored uploads.
+- **Stack:** `Python` `PyTorch` `torchvision` `FastAPI` `OpenCV` `Next.js` `React` `TypeScript` `Tailwind CSS` `Vercel`
+- **Data:** trained on [Raabin-WBC](https://raabindata.com/) (Kouzehkanan et al., *Scientific Reports*, 2022, [doi:10.1038/s41598-021-04426-x](https://doi.org/10.1038/s41598-021-04426-x)); the model is hosted with permission from the Raabin-Data Research Team, which does not endorse the project.
+- **Educational use only.** Experimental and not clinically validated; not for diagnosis or treatment, and not a replacement for professional medical judgment.
+
+**[Live app → cellscry.aakashmunawar.com](https://cellscry.aakashmunawar.com)** &nbsp;·&nbsp; Source code and model weights are private (dataset licence terms).
+
+<a href="https://cellscry.aakashmunawar.com"><img src="assets/projects/cellscry-ai.svg" width="100%" alt="How CellScry-AI works: 1 detect each white blood cell with Faster R-CNN, 2 classify five types with ResNet18 and a confidence score, 3 explain with a Grad-CAM heatmap, 4 Mahalanobis check flags unfamiliar images, 5 human review to confirm, correct or reject. Educational use only; not clinically validated."></a>
 
 <img src="assets/divider.svg" width="100%" alt="">
 
@@ -115,10 +132,11 @@ I'm still early in AI and machine learning, and I learn something new with every
 | Area | Tools | Used in |
 |---|---|---|
 | Java backend | Java, Spring Boot, Spring Security, JWT, JPA, Flyway, Maven, JUnit | Study Group Matcher, Task Manager API |
-| Python backend | Python, FastAPI, SQLAlchemy, Alembic, pytest | OpsTrack, Chicago Crime Explorer |
+| Python backend | Python, FastAPI, SQLAlchemy, Alembic, pytest | OpsTrack, Chicago Crime Explorer, CellScry-AI |
+| Machine learning | PyTorch, torchvision, ResNet18, Faster R-CNN, Grad-CAM, NumPy, OpenCV | CellScry-AI |
 | Databases | PostgreSQL, SQLite, SQL | Study Group Matcher, OpsTrack, Chicago Crime Explorer |
 | Data analysis | pandas, Jupyter, matplotlib | Chicago Crime Explorer, Campus Route Finder |
-| Frontend | TypeScript, React, Next.js, Tailwind CSS | Protocol Pre-Flight |
+| Frontend | TypeScript, React, Next.js, Tailwind CSS | Protocol Pre-Flight, CellScry-AI |
 | Frontend | JavaScript, HTML, CSS, Chart.js | Study Group Matcher, Chicago Crime Explorer |
 | Algorithms | Backtracking, Dijkstra, binary heaps | Schedule Builder, Campus Route Finder |
 | Shipping | Git, GitHub, Docker, Vercel, Render | Version control everywhere; Docker for OpsTrack and Study Group Matcher; live demos on Vercel and Render |
